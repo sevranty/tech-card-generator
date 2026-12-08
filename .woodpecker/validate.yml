@@ -10,6 +10,7 @@ clone:
     settings:
       partial: false
       depth: 0
+      fetch-target-branch: true
 
 steps:
   - name: repository-integrity
@@ -26,8 +27,9 @@ steps:
   - name: runtime-validation
     image: python:3.12-alpine
     commands:
-      - apk add --no-cache ttf-dejavu
+      - apk add --no-cache ttf-dejavu git
+      - python3 scripts/ci/validate_changed_content.py
       - pip install --no-cache-dir -r requirements-validation.txt
-      - python3 machinery-card-generator/tests/runtime/run-runtime-validation.py
+      - python3 machinery-card-generator/scripts/validate-repository.py
 
 concurrency: 1
